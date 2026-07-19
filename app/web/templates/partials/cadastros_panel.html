@@ -1,0 +1,16 @@
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+    <h2 class="text-sm font-semibold text-slate-900 mb-3">Qualidade dos Cadastros</h2>
+
+    <div class="flex flex-wrap gap-1.5 mb-4">
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Corrigir</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Atualizar</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Cadastro Ok</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Inativos</span>
+    </div>
+
+    <ul class="divide-y divide-slate-100">
+        {% for item in cadastros %}
+            {% include "partials/cadastro_item.html" %}
+        {% endfor %}
+    </ul>
+</div>

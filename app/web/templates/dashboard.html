@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}ELEVVA SUS | Helper &mdash; Resumo dos Indicadores{% endblock %}
+
+{% block cabecalho_extra %}
+{% if conexao_esus_configurada %}
+<span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-700 text-xs font-medium px-3 py-1 border border-amber-200">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 6a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 6Zm0 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" /></svg>
+    Conexão configurada &mdash; indicadores ainda em dados de demonstração
+</span>
+{% else %}
+<span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-700 text-xs font-medium px-3 py-1 border border-amber-200">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 6a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 6Zm0 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" /></svg>
+    Modo demonstração &mdash; sem conexão com o e-SUS PEC
+</span>
+{% endif %}
+{% endblock %}
+
+{% block conteudo %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+    <section class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h1 class="text-lg font-semibold text-slate-900">Resumo dos Indicadores</h1>
+            <form method="get" action="/" class="flex items-center gap-2">
+                <input type="hidden" name="aba" value="{{ aba_atual }}">
+                <select name="competencia" onchange="this.form.submit()"
+                        class="text-sm rounded-lg border-slate-300 focus:border-sky-500 focus:ring-sky-500 py-1.5">
+                    {% for c in competencias %}
+                    <option value="{{ c.id }}" {% if c.id == competencia.id %}selected{% endif %}>{{ c.label }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <nav class="flex flex-wrap gap-2 mb-5">
+            {% for comp in componentes %}
+            <a href="/?competencia={{ competencia.id }}&aba={{ comp.id }}"
+               class="px-3.5 py-1.5 rounded-full text-sm font-medium transition
+                      {% if comp.id == aba_atual %}bg-sky-600 text-white shadow-sm{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+                {{ comp.label }}
+            </a>
+            {% endfor %}
+        </nav>
+
+        <div id="lista-indicadores" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {% include "partials/tab_content.html" %}
+        </div>
+    </section>
+
+    <aside class="space-y-5">
+        {% include "partials/cadastros_panel.html" %}
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h2 class="text-sm font-semibold text-slate-900 mb-1">Status da conexão</h2>
+            {% if conexao_esus_configurada %}
+            <p class="text-xs text-slate-500 leading-relaxed">
+                Conexão somente leitura com o banco de produção do e-SUS PEC configurada e testada com
+                sucesso. As regras de cálculo de cada indicador ainda estão sendo implementadas
+                (próximos marcos) — por enquanto os valores exibidos continuam sendo de demonstração.
+            </p>
+            {% else %}
+            <p class="text-xs text-slate-500 leading-relaxed">
+                O sistema ainda está em modo demonstração. Assim que a conexão somente leitura com o
+                banco de produção do e-SUS PEC for configurada, os valores passam a ser calculados a
+                partir dos dados reais das equipes.
+            </p>
+            {% endif %}
+        </div>
+    </aside>
+</div>
+{% endblock %}

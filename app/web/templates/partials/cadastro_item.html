@@ -1,0 +1,29 @@
+<li id="cadastro-{{ item.id }}" class="py-2.5">
+    <div class="flex items-center justify-between gap-3">
+        <span class="text-sm text-slate-700">{{ item.label }}</span>
+        {% if item.breakdown %}
+        <button hx-post="/cadastros/{{ item.id }}/calcular?competencia={{ competencia.id }}"
+                hx-target="#cadastro-{{ item.id }}" hx-swap="outerHTML"
+                class="text-slate-400 hover:text-sky-600" title="Recalcular">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+                <path fill-rule="evenodd" d="M15.312 5.312a5.5 5.5 0 0 0-9.201 2.466.75.75 0 0 1-1.454-.371A7 7 0 0 1 16.5 4.5V3.25a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-.75.75h-3.5a.75.75 0 0 1 0-1.5h1.562ZM4.688 14.688a5.5 5.5 0 0 0 9.201-2.466.75.75 0 1 1 1.454.371A7 7 0 0 1 3.5 15.5v1.25a.75.75 0 0 1-1.5 0v-3.5a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5H4.688Z" clip-rule="evenodd" />
+            </svg>
+        </button>
+        {% else %}
+        <button hx-post="/cadastros/{{ item.id }}/calcular?competencia={{ competencia.id }}"
+                hx-target="#cadastro-{{ item.id }}" hx-swap="outerHTML"
+                class="text-xs font-semibold text-sky-600 hover:text-sky-700 shrink-0">
+            Calcular
+        </button>
+        {% endif %}
+    </div>
+    {% if item.breakdown %}
+    <div class="flex items-center gap-3 mt-1.5 text-xs">
+        <span class="text-rose-600 font-medium">{{ item.breakdown.corrigir }}</span>
+        <span class="text-amber-600 font-medium">{{ item.breakdown.atualizar }}</span>
+        <span class="text-emerald-600 font-medium">{{ item.breakdown.cadastro_ok }}</span>
+        <span class="text-slate-500 font-medium">{{ item.breakdown.inativos }}</span>
+        <span class="text-slate-400 ml-auto">{{ item.calculado_em }}</span>
+    </div>
+    {% endif %}
+</li>

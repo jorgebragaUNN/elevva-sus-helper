@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}{{ indicador.nome }} &mdash; Lista nominal{% endblock %}
+
+{% block conteudo %}
+<div class="mb-4">
+    <a href="/?competencia={{ competencia.id }}&aba={{ indicador.componente }}"
+       class="inline-flex items-center gap-1 text-sm text-sky-600 hover:text-sky-700 font-medium mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd" />
+        </svg>
+        Voltar ao resumo
+    </a>
+    <h1 class="text-lg font-semibold text-slate-900">{{ indicador.nome }}</h1>
+    <p class="text-sm text-slate-500">{{ competencia.label }} &middot; Lista nominal de pacientes pendentes</p>
+</div>
+
+{% if aviso %}
+<div class="mb-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs px-3 py-2 inline-block">
+    {{ aviso }}
+</div>
+{% endif %}
+
+<div class="mb-3 text-sm text-slate-500">{{ pendentes|length }} pessoa(s) encontrada(s)</div>
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+            <tr>
+                <th class="text-left font-medium px-4 py-2.5">Nome</th>
+                <th class="text-left font-medium px-4 py-2.5">CNS/CPF</th>
+                <th class="text-left font-medium px-4 py-2.5">Nascimento</th>
+                <th class="text-left font-medium px-4 py-2.5">Equipe</th>
+                <th class="text-left font-medium px-4 py-2.5">Critério pendente</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for p in pendentes %}
+            <tr class="hover:bg-slate-50">
+                <td class="px-4 py-2.5 font-medium text-slate-800">{{ p.nome }}</td>
+                <td class="px-4 py-2.5 text-slate-500">{{ p.cns_ou_cpf }}</td>
+                <td class="px-4 py-2.5 text-slate-500">{{ p.data_nascimento }}</td>
+                <td class="px-4 py-2.5 text-slate-500">{{ p.equipe }}</td>
+                <td class="px-4 py-2.5 text-slate-500">{{ p.criterio_pendente }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
