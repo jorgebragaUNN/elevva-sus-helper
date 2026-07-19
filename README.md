@@ -47,7 +47,7 @@ Pré-requisitos: Python 3.12+ e acesso (mesmo que só para testes) a um PostgreS
 ```bash
 # 1. Clonar o repositório
 git clone <url-do-repositorio>
-cd elevvasusgestao_aps
+cd elevva-sus-helper
 
 # 2. Criar e ativar o ambiente virtual
 python -m venv .venv
